@@ -125,10 +125,6 @@ python scripts/export_weights.py --verify-only
 # 2. Run all 4 self-checking SystemVerilog suites in Vivado XSim (Windows)
 powershell -ExecutionPolicy Bypass -File scripts/run_sim.ps1
 ```
-```bash
-# Linux / macOS / GitHub Actions CI (Icarus Verilog -g2012)
-chmod +x scripts/run_sim.sh && ./scripts/run_sim.sh
-```
 
 ### Reproduce Vivado Synthesis, P&R & SAIF Power Reports (`reports/`)
 ```powershell
@@ -151,7 +147,6 @@ pred, counts, potentials = predict_image_pynq(ol.axi_dma_0, image_28x28, timeste
 
 ```text
 neuromorphic-lif-rtl/
-├── .github/workflows/rtl-ci.yml         # Ubuntu CI (Icarus Verilog + golden check)
 ├── Weights/
 │   ├── data.csv                         # Float QAT metadata + 7840 quantized weights
 │   └── weights_int8.csv                 # Exact int8 weight matrix [-127, 127]
@@ -184,7 +179,6 @@ neuromorphic-lif-rtl/
 │   ├── export_weights.py                # QAT trainer, BRAM .mem exporter & golden verifier
 │   ├── pynq_driver.py                   # v2 PYNQ-Z2 DMA helper + residual potential tie-breaker
 │   ├── run_sim.ps1                      # One-command Vivado XSim regression (Windows)
-│   ├── run_sim.sh                       # One-command Icarus Verilog regression (Linux / CI)
 │   ├── run_vivado_impl.ps1              # XSim SAIF capture + Vivado batch P&R orchestrator
 │   └── build_vivado.tcl                 # Vivado non-project synthesis, P&R & SAIF power script
 ├── driver.ipynb                         # PYNQ-Z2 notebook (legacy 84.8% run + v2 driver cell)
