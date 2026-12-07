@@ -1,0 +1,345 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Dec  7 21:28:11 2026
+| Host         : yogeeth running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -file C:/Users/yogee/Desktop/neuromorphic-lif-rtl/reports/systolic_mnist_xc7z020_timing.rpt
+| Design       : network
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (34)
+6. checking no_output_delay (251)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (34)
+-------------------------------
+ There are 34 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (251)
+---------------------------------
+ There are 251 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.889        0.000                      0                 1393        0.121        0.000                      0                 1393        4.500        0.000                       0                   714  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)       Period(ns)      Frequency(MHz)
+-----    ------------       ----------      --------------
+sys_clk  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+sys_clk             1.889        0.000                      0                 1393        0.121        0.000                      0                 1393        4.500        0.000                       0                   714  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  sys_clk
+  To Clock:  sys_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.889ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.121ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.889ns  (required time - arrival time)
+  Source:                 gen_neurons[3].core_inst/neuron_inst/potential_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_neurons[3].core_inst/neuron_inst/potential_reg[6]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.056ns  (logic 3.856ns (47.866%)  route 4.200ns (52.134%))
+  Logic Levels:           12  (CARRY4=9 LUT2=1 LUT3=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=713, unset)          0.973     0.973    gen_neurons[3].core_inst/neuron_inst/clk
+    SLICE_X4Y20          FDCE                                         r  gen_neurons[3].core_inst/neuron_inst/potential_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y20          FDCE (Prop_fdce_C_Q)         0.518     1.491 r  gen_neurons[3].core_inst/neuron_inst/potential_reg[3]/Q
+                         net (fo=4, routed)           0.617     2.108    gen_neurons[3].core_inst/neuron_inst/Q[3]
+    SLICE_X2Y20          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.504     2.612 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry/CO[3]
+                         net (fo=1, routed)           0.000     2.612    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry_n_0
+    SLICE_X2Y21          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.729 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     2.729    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__0_n_0
+    SLICE_X2Y22          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.846 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     2.846    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__1_n_0
+    SLICE_X2Y23          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     2.963 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__2/CO[3]
+                         net (fo=1, routed)           0.000     2.963    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__2_n_0
+    SLICE_X2Y24          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.080 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__3/CO[3]
+                         net (fo=1, routed)           0.009     3.089    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__3_n_0
+    SLICE_X2Y25          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.206 r  gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__4/CO[3]
+                         net (fo=6, routed)           1.411     4.617    gen_neurons[3].core_inst/neuron_inst/pot_rounded_carry__4_n_0
+    SLICE_X3Y25          LUT3 (Prop_lut3_I1_O)        0.153     4.770 r  gen_neurons[3].core_inst/neuron_inst/calc_potential__0_carry__4_i_3__2/O
+                         net (fo=1, routed)           0.477     5.247    gen_neurons[3].core_inst/neuron_inst/calc_potential__0_carry__4_i_3__2_n_0
+    SLICE_X4Y25          CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.750     5.997 f  gen_neurons[3].core_inst/neuron_inst/calc_potential__0_carry__4/O[2]
+                         net (fo=5, routed)           0.848     6.845    gen_neurons[3].core_inst/neuron_inst/calc_potential[22]
+    SLICE_X3Y23          LUT2 (Prop_lut2_I0_O)        0.301     7.146 r  gen_neurons[3].core_inst/neuron_inst/potential1_carry__1_i_5__2/O
+                         net (fo=1, routed)           0.000     7.146    gen_neurons[3].core_inst/neuron_inst/potential1_carry__1_i_5__2_n_0
+    SLICE_X3Y23          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.547 r  gen_neurons[3].core_inst/neuron_inst/potential1_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     7.547    gen_neurons[3].core_inst/neuron_inst/potential1_carry__1_n_0
+    SLICE_X3Y24          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.818 r  gen_neurons[3].core_inst/neuron_inst/potential1_carry__2/CO[0]
+                         net (fo=19, routed)          0.838     8.656    gen_neurons[3].core_inst/neuron_inst/potential1_carry__2_n_3
+    SLICE_X3Y20          LUT3 (Prop_lut3_I1_O)        0.373     9.029 r  gen_neurons[3].core_inst/neuron_inst/potential[6]_i_1__2/O
+                         net (fo=1, routed)           0.000     9.029    gen_neurons[3].core_inst/neuron_inst/potential[6]_i_1__2_n_0
+    SLICE_X3Y20          FDCE                                         r  gen_neurons[3].core_inst/neuron_inst/potential_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=713, unset)          0.924    10.924    gen_neurons[3].core_inst/neuron_inst/clk
+    SLICE_X3Y20          FDCE                                         r  gen_neurons[3].core_inst/neuron_inst/potential_reg[6]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X3Y20          FDCE (Setup_fdce_C_D)        0.029    10.918    gen_neurons[3].core_inst/neuron_inst/potential_reg[6]
+  -------------------------------------------------------------------
+                         required time                         10.918    
+                         arrival time                          -9.029    
+  -------------------------------------------------------------------
+                         slack                                  1.889    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.121ns  (arrival time - required time)
+  Source:                 rng_inst/state_reg[17]/C
+                            (rising edge-triggered cell FDPE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            rng_inst/state_reg[30]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.263ns  (logic 0.186ns (70.630%)  route 0.077ns (29.370%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=713, unset)          0.410     0.410    rng_inst/clk
+    SLICE_X1Y15          FDPE                                         r  rng_inst/state_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y15          FDPE (Prop_fdpe_C_Q)         0.141     0.551 r  rng_inst/state_reg[17]/Q
+                         net (fo=7, routed)           0.077     0.628    rng_inst/state[17]
+    SLICE_X0Y15          LUT4 (Prop_lut4_I3_O)        0.045     0.673 r  rng_inst/state[30]_i_1/O
+                         net (fo=1, routed)           0.000     0.673    rng_inst/shift3[30]
+    SLICE_X0Y15          FDCE                                         r  rng_inst/state_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=713, unset)          0.432     0.432    rng_inst/clk
+    SLICE_X0Y15          FDCE                                         r  rng_inst/state_reg[30]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X0Y15          FDCE (Hold_fdce_C_D)         0.121     0.553    rng_inst/state_reg[30]
+  -------------------------------------------------------------------
+                         required time                         -0.553    
+                         arrival time                           0.673    
+  -------------------------------------------------------------------
+                         slack                                  0.121    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         sys_clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location     Pin
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         10.000      7.424      RAMB18_X0Y1  gen_neurons[0].core_inst/syn_ram_inst/memory_reg/CLKARDCLK
+Low Pulse Width   Slow    FDCE/C              n/a            0.500         5.000       4.500      SLICE_X7Y21  spike_sr_reg[0]/C
+High Pulse Width  Slow    FDCE/C              n/a            0.500         5.000       4.500      SLICE_X7Y21  spike_sr_reg[0]/C
+
+
+

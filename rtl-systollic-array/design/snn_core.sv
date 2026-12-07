@@ -1,43 +1,46 @@
 `timescale 1ns / 1ps
 
 module snn_core #(
-    parameter NUM_INPUTS = 256
+    parameter integer NUM_INPUTS       = 256,
+    parameter integer POT_WIDTH        = 24,
+    parameter signed [POT_WIDTH-1:0] THRESHOLD = 24'sd128,
+    parameter integer LEAK_SHIFT       = 3,
+    parameter integer SOFT_RESET       = 1,
+    parameter integer CLAMP_NEGATIVE   = 0,
+    parameter integer USE_ROUNDED_LEAK = 1
 )(
-    input wire clk,
-    input wire rst_n,
-    
-    // User Programming Interface
-    input wire program_mode,               // 1 = program weights, 0 = inference
-    input wire [$clog2(NUM_INPUTS)-1:0] prog_addr,
-    input wire signed [7:0] prog_data,
-    input wire prog_wr_en,
-    
+    input  wire                              clk,
+    input  wire                              rst_n,
+
+    // User Programming Interface (1 = program weights, 0 = inference)
+    input  wire                              program_mode,
+    input  wire [$clog2(NUM_INPUTS)-1:0]     prog_addr,
+    input  wire signed [7:0]                 prog_data,
+    input  wire                              prog_wr_en,
+
     // Inference Interface
-    input wire start_tick,                
-    input wire spike,                      // Input spike (1 or 0)
-    output wire neuron_fire,               // Neuron spike output
-    output wire signed [15:0] monitor_potential, // For monitoring membrane potential
-    output reg busy                        // High while processing tick
+    input  wire                              start_tick,
+    input  wire                              spike,
+    output wire                              neuron_fire,
+    output wire signed [POT_WIDTH-1:0]       monitor_potential,
+    output reg                               busy
 );
+    localparam integer ADDR_WIDTH = $clog2(NUM_INPUTS);
 
-    // Internal Signals
-    reg [$clog2(NUM_INPUTS):0] synapse_idx; 
-    reg signed [15:0] current_sum;
-    
-    // Sub-module interconnects
-    wire signed [7:0] weight_from_ram;
-    wire lif_fire;
-    reg lif_update_en;
+    reg  [ADDR_WIDTH:0]       synapse_idx;
+    reg  signed [POT_WIDTH-1:0] current_sum;
 
-    // RAM mux signals
-    wire [$clog2(NUM_INPUTS)-1:0] ram_addr_mux;
-    wire ram_we_mux;
-    
-    assign ram_addr_mux = (program_mode) ? prog_addr  : synapse_idx[$clog2(NUM_INPUTS)-1:0];
-    assign ram_we_mux   = (program_mode) ? prog_wr_en : 1'b0;
+    wire signed [7:0]         weight_from_ram;
+    reg                       lif_update_en;
 
-    // Weight memory
-    synaptic_ram #(.NUM_SYNAPSES(NUM_INPUTS)) syn_ram_inst (
+    wire [ADDR_WIDTH-1:0]     ram_read_addr = (synapse_idx < NUM_INPUTS) ? synapse_idx[ADDR_WIDTH-1:0] : {ADDR_WIDTH{1'b0}};
+    wire [ADDR_WIDTH-1:0]     ram_addr_mux  = program_mode ? prog_addr : ram_read_addr;
+    wire                      ram_we_mux    = program_mode ? prog_wr_en : 1'b0;
+
+    synaptic_ram #(
+        .NUM_SYNAPSES(NUM_INPUTS),
+        .WEIGHT_WIDTH(8)
+    ) syn_ram_inst (
         .clk(clk),
         .write_enable(ram_we_mux),
         .address(ram_addr_mux),
@@ -45,76 +48,78 @@ module snn_core #(
         .weight_out(weight_from_ram)
     );
 
-    // LIF neuron
-    lif_neuron #(.THRESHOLD(16'd1000), .LEAK_SHIFT(3)) neuron_inst (
-        .clk(clk), .rst_n(rst_n),
+    lif_neuron #(
+        .POT_WIDTH(POT_WIDTH),
+        .THRESHOLD(THRESHOLD),
+        .LEAK_SHIFT(LEAK_SHIFT),
+        .SOFT_RESET(SOFT_RESET),
+        .CLAMP_NEGATIVE(CLAMP_NEGATIVE),
+        .USE_ROUNDED_LEAK(USE_ROUNDED_LEAK)
+    ) neuron_inst (
+        .clk(clk),
+        .rst_n(rst_n),
         .update_enable(lif_update_en),
         .input_sum(current_sum),
         .fire(neuron_fire),
         .potential(monitor_potential)
     );
 
-    // State Machine
-    localparam STATE_IDLE    = 2'd0;
-    localparam STATE_PROCESS = 2'd1;
-    localparam STATE_UPDATE  = 2'd2;
+    localparam [1:0] STATE_IDLE    = 2'd0;
+    localparam [1:0] STATE_PROCESS = 2'd1;
+    localparam [1:0] STATE_UPDATE  = 2'd2;
     reg [1:0] state;
+
+    wire signed [POT_WIDTH-1:0] weight_ext = {{(POT_WIDTH-8){weight_from_ram[7]}}, weight_from_ram};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            // Reset all state
-            state <= STATE_IDLE;
-            synapse_idx <= 0;
-            current_sum <= 0;
-            busy <= 0;
-            lif_update_en <= 0;
+            state         <= STATE_IDLE;
+            synapse_idx   <= {(ADDR_WIDTH+1){1'b0}};
+            current_sum   <= {POT_WIDTH{1'b0}};
+            busy          <= 1'b0;
+            lif_update_en <= 1'b0;
+        end else if (program_mode) begin
+            state         <= STATE_IDLE;
+            synapse_idx   <= {(ADDR_WIDTH+1){1'b0}};
+            current_sum   <= {POT_WIDTH{1'b0}};
+            busy          <= 1'b0;
+            lif_update_en <= 1'b0;
         end else begin
-            if (program_mode) begin
-                // Weight programming mode
-                state <= STATE_IDLE;
-                busy <= 0;
-                lif_update_en <= 0;
-            end else begin
-                lif_update_en <= 0; 
+            lif_update_en <= 1'b0;
 
-                case (state)
-                    STATE_IDLE: begin
-                        busy <= 0;
-                        if (start_tick) begin
-                            // Start processing a new tick
-                            state <= STATE_PROCESS;
-                            synapse_idx <= 0;
-                            current_sum <= 0;
-                            busy <= 1;
+            case (state)
+                STATE_IDLE: begin
+                    busy <= 1'b0;
+                    if (start_tick) begin
+                        state       <= STATE_PROCESS;
+                        synapse_idx <= {(ADDR_WIDTH+1){1'b0}};
+                        current_sum <= {POT_WIDTH{1'b0}};
+                        busy        <= 1'b1;
+                    end
+                end
+
+                STATE_PROCESS: begin
+                    // Accumulate aligned spike[k] with weight_from_ram (mem[k], 1-cycle RAM read latency)
+                    if (synapse_idx > 0) begin
+                        if (spike) begin
+                            current_sum <= current_sum + weight_ext;
                         end
                     end
 
-                    STATE_PROCESS: begin
-                        // Accumulate input spikes multiplied by weights
-                        // External system must align 'spike' with synapse_idx (pipeline delay)
-                        if (synapse_idx > 0) begin
-                            if (spike) begin 
-                                current_sum <= current_sum + weight_from_ram;
-                            end
-                        end
-
-                        if (synapse_idx == NUM_INPUTS) begin
-                            // All inputs processed, move to neuron update
-                            state <= STATE_UPDATE;
-                        end else begin
-                            synapse_idx <= synapse_idx + 1;
-                        end
+                    if (synapse_idx == NUM_INPUTS) begin
+                        state <= STATE_UPDATE;
+                    end else begin
+                        synapse_idx <= synapse_idx + 1'b1;
                     end
+                end
 
-                    STATE_UPDATE: begin
-                        // Update LIF neuron with accumulated sum
-                        lif_update_en <= 1; 
-                        state <= STATE_IDLE;
-                    end
-                    
-                    default: state <= STATE_IDLE;
-                endcase
-            end
+                STATE_UPDATE: begin
+                    lif_update_en <= 1'b1;
+                    state         <= STATE_IDLE;
+                end
+
+                default: state <= STATE_IDLE;
+            endcase
         end
     end
 endmodule

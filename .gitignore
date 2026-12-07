@@ -1,0 +1,22 @@
+# Simulation & Vivado build artifacts
+build/
+xsim_work/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+*.vcd
+*.saif
+*.str
+*.dcp
+vivado*.zip
+
+# Python caches & temporary datasets
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+mnist_cache/
+*.npz
